@@ -106,9 +106,9 @@
   "时间未知": "Unknown time",
   "继续观看": "Continue watching",
   "扫码登录": "Sign in with QR code",
-  "使用手机红果 App 扫码并确认。登录态由系统安全存储加密，普通资料备份不会包含账号凭据。": "Scan with the Hongguo phone app and confirm. Credentials are encrypted by system secure storage and excluded from ordinary data backups.",
+  "使用抖音 App 扫码并确认（红果账号即抖音账号）。二维码会自动刷新，登录态由系统安全存储加密，普通资料备份不会包含账号凭据。": "Scan with the Douyin app and confirm (Hongguo uses your Douyin account). The QR code refreshes automatically; credentials are encrypted by system secure storage and excluded from ordinary data backups.",
   "红果登录二维码": "Hongguo sign-in QR code",
-  "手机红果 App → 我的 → 扫一扫": "Hongguo phone app → Me → Scan",
+  "抖音 App → 扫一扫": "Douyin app → Scan",
   "取消扫码": "Cancel QR sign-in",
   "正在获取二维码…": "Getting QR code…",
   "获取登录二维码": "Get sign-in QR code",
@@ -1453,5 +1453,6 @@
   "自定义源未返回有效 JSON 或 XML": "Custom source did not return valid JSON or XML",
   "自定义源 XML 包含不受支持的声明": "Custom source XML contains unsupported declarations",
   "该剧没有可直接播放的视频直链分集，不支持网页解析": "No directly playable video stream episodes found; webpage parsing is not supported.",
-  "单次导入数量超过上限，请精简后再导入": "Too many entries in a single import. Reduce the list and try again."
+  "单次导入数量超过上限，请精简后再导入": "Too many entries in a single import. Reduce the list and try again.",
+  "二维码已自动刷新，请用抖音 App 扫码。": "The QR code refreshed automatically. Scan it with the Douyin app."
 }

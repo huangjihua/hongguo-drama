@@ -101,6 +101,13 @@ export default function AccountManagement({ active = true }) {
           return;
         }
         if (result.status === 'cancelled') { setBusy(false); setQr(null); setStatus('扫码已取消'); return; }
+        // 官方二维码约 60 秒就过期，服务端会在状态查询里续一张新码；静默换图继续等扫码。
+        if (result.status === 'refreshed') {
+          if (result.image) setQr(previous => (previous ? { ...previous, image: result.image } : previous));
+          setStatus('二维码已自动刷新，请用抖音 App 扫码。');
+          schedulePoll(loginId, token);
+          return;
+        }
         if (result.status === 'expired') {
           setBusy(false); setQr(null); setError('二维码已过期，请重新获取。');
           return;
@@ -124,7 +131,7 @@ export default function AccountManagement({ active = true }) {
       if (token !== generation.current) return;
       if (!result?.success) throw new Error(result?.error || '二维码获取失败');
       setQr({ id: result.loginId, image: result.image });
-      setStatus(`请用手机红果 App 扫码，并在手机上确认登录。二维码约 ${result.expiresIn} 秒有效。`);
+      setStatus(`请用抖音 App 扫码（红果账号即抖音账号），并在手机上确认登录。二维码约 ${result.expiresIn} 秒自动刷新。`);
       schedulePoll(result.loginId, token);
     } catch (failure) {
       if (token === generation.current) {
@@ -277,9 +284,9 @@ export default function AccountManagement({ active = true }) {
       </> : <>
         <div className="account-login-copy">
           <h3>{t("扫码登录")}</h3>
-          <p>{t("使用手机红果 App 扫码并确认。登录态由系统安全存储加密，普通资料备份不会包含账号凭据。")}</p>
+          <p>{t("使用抖音 App 扫码并确认（红果账号即抖音账号）。二维码会自动刷新，登录态由系统安全存储加密，普通资料备份不会包含账号凭据。")}</p>
         </div>
-        {qr && <div className="account-qr"><img src={qr.image} alt={t("红果登录二维码")} /><span>{t("手机红果 App → 我的 → 扫一扫")}</span></div>}
+        {qr && <div className="account-qr"><img src={qr.image} alt={t("红果登录二维码")} /><span>{t("抖音 App → 扫一扫")}</span></div>}
         <div className="account-page-actions">
           {qr ? <button className="btn btn-outline" type="button" onClick={cancelLogin}>{t("取消扫码")}</button>
             : <button className="btn btn-primary" type="button" disabled={busy} onClick={beginLogin}>{t(busy ? '正在获取二维码…' : '获取登录二维码')}</button>}

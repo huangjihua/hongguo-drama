@@ -112,16 +112,27 @@ function parseFavorites(payload) {
   return parsed;
 }
 
-function parseQr(payload) {  const data = responseData(payload);
+/**
+ * 官方登录二维码只有约 60 秒寿命，过期后 `check_qrconnect` 会直接下发一张新码。
+ * 这里把「取码」和「续码」共用同一段解析，任何字段缺失都返回 null 交给调用方决定。
+ */
+function qrFromData(data) {
+  if (!data || typeof data !== 'object') return null;
   const token = String(data.token || '').trim();
   const source = String(data.qrcode || '').trim();
-  if (!token || !source) throw new Error('红果登录二维码格式已变化');
+  if (!token || !source) return null;
   const image = /^data:image\//i.test(source) ? source : `data:image/png;base64,${source.split('base64,').pop()}`;
   const rawExpiry = Number(data.expire_time);
   const expiresIn = rawExpiry > 1_000_000_000
     ? Math.max(0, Math.min(600, rawExpiry - Math.floor(Date.now() / 1000)))
-    : Math.max(0, Math.min(600, rawExpiry || 180));
-  return { token, image, expiresIn: Math.round(expiresIn) };
+    : Math.max(0, Math.min(600, rawExpiry || 60));
+  return { token, image, expiresIn: Math.max(1, Math.round(expiresIn)) };
+}
+
+function parseQr(payload) {
+  const qr = qrFromData(responseData(payload));
+  if (!qr) throw new Error('红果登录二维码格式已变化');
+  return qr;
 }
 
 function parsePassportProfile(payload) {
@@ -394,14 +405,16 @@ function createAccountService({
       const payload = await webJson('/passport/web/get_qrcode/', { next: `${WEB_BASE}/` }, jar);
       if (attempt !== loginGeneration) throw new Error('扫码已取消，请重新获取二维码');
       const qr = parseQr(payload);
-      login = { id: randomUUID(), token: qr.token, jar, expiresAt: now() + qr.expiresIn * 1000 };
+      login = { id: randomUUID(), token: qr.token, jar, startedAt: now() };
       return { success: true, loginId: login.id, image: qr.image, expiresIn: qr.expiresIn };
     },
 
     async pollLogin(loginId) {
       if (!login || login.id !== loginId) throw new Error('扫码会话已失效，请重新获取二维码');
       if (login.polling) return login.polling;
-      if (now() >= login.expiresAt) {
+      // 官方二维码寿命只有约 60 秒，过期后服务端会在状态查询里回一张新码。
+      // 所以本地不提前判死，只设一个总时长上限，避免用户迟迟不扫时无限轮询。
+      if (now() - login.startedAt > 15 * 60 * 1000) {
         login = null;
         return { success: true, status: 'expired' };
       }
@@ -415,6 +428,11 @@ function createAccountService({
         if (!stillCurrent()) return { success: true, status: 'cancelled' };
         console.log('[Account] QR status:', String(data.status || ''), data.redirect_url ? 'redirect' : 'no-redirect');
         if (['5', 'expired'].includes(String(data.status))) {
+          const renewed = qrFromData(data);
+          if (renewed) {
+            currentLogin.token = renewed.token;
+            return { success: true, status: 'refreshed', image: renewed.image, expiresIn: renewed.expiresIn };
+          }
           login = null;
           return { success: true, status: 'expired' };
         }

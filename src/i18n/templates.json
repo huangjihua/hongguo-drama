@@ -1,6 +1,6 @@
 {
   "已读取 APP 记录；{0}": "App history loaded; {0}",
-  "请用手机红果 App 扫码，并在手机上确认登录。二维码约 {0} 秒有效。": "Scan with the Hongguo phone app and confirm sign-in. QR code expires in about {0} seconds.",
+  "请用抖音 App 扫码（红果账号即抖音账号），并在手机上确认登录。二维码约 {0} 秒自动刷新。": "Scan with the Douyin app (Hongguo uses your Douyin account) and confirm sign-in. The QR code refreshes about every {0} seconds.",
   "{0} 部": "{0} dramas",
   "继续观看 {0} 第{1}集": "Continue {0}, episode {1}",
   " / 共 {0} 集": " / {0} episodes",
