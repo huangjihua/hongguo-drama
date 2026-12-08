@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/jackotom/hongguo-drama/releases/latest"><img alt="最新公开版本" src="https://img.shields.io/github/v/release/jackotom/hongguo-drama?style=flat-square"></a>
-  <img alt="macOS 13 或更新版本" src="https://img.shields.io/badge/macOS-13%2B-555555?style=flat-square">
+  <img alt="macOS 12 或更新版本" src="https://img.shields.io/badge/macOS-12%2B-555555?style=flat-square">
   <img alt="Apple 芯片 Mac、Intel Mac、Windows x64 与 Linux x64" src="https://img.shields.io/badge/platforms-Mac_arm64_%2F_x64_%C2%B7_Windows_x64_%C2%B7_Linux_x64-55746b?style=flat-square">
   <img alt="数据和记录保存在本机" src="https://img.shields.io/badge/data-%E6%9C%AC%E6%9C%BA%E4%BF%9D%E5%AD%98-2f6f62?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 许可证" src="https://img.shields.io/badge/license-GPL--3.0-555555?style=flat-square"></a>
@@ -65,8 +65,8 @@
 
 | 平台 | 8.9 正式附件 | 说明 |
 |---|---|---|
-| **Apple 芯片 Mac**（M1–M4，macOS 13+） | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-arm64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-arm64.zip) | 云端构建，**未签名／未公证**，首次打开见下方指南 |
-| **Intel Mac**（x64，macOS 13+） | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-x64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-x64.zip) | 云端构建，**未签名／未公证**，首次打开见下方指南 |
+| **Apple 芯片 Mac**（M1–M4，macOS 12+） | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-arm64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-arm64.zip) | 云端构建，**未签名／未公证**，首次打开见下方指南 |
+| **Intel Mac**（x64，macOS 12+） | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-x64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-x64.zip) | 云端构建，**未签名／未公证**，首次打开见下方指南 |
 | **Windows x64** | [安装版](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64-setup.exe) · [便携 EXE](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64.exe) · [便携 ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64.zip) | 云端构建；EXE 未签名 |
 | **Linux x64** | [AppImage](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-linux-x64.AppImage) | 云端构建；赋予执行权限后运行 |
 

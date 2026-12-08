@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/jackotom/hongguo-drama/releases/latest"><img alt="Latest Release" src="https://img.shields.io/github/v/release/jackotom/hongguo-drama?style=flat-square"></a>
-  <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-555555?style=flat-square">
+  <img alt="macOS 12+" src="https://img.shields.io/badge/macOS-12%2B-555555?style=flat-square">
   <img alt="macOS arm64 / x64 · Windows x64 · Linux x64" src="https://img.shields.io/badge/platforms-Mac_arm64_%2F_x64_%C2%B7_Windows_x64_%C2%B7_Linux_x64-55746b?style=flat-square">
   <img alt="Local Storage" src="https://img.shields.io/badge/data-local_only-2f6f62?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/license-GPL--3.0-555555?style=flat-square"></a>
@@ -66,8 +66,8 @@ Highlights in v8.9:
 
 | Platform | v8.9 Assets | Notes |
 |---|---|---|
-| **Apple Silicon Mac** (M1–M4, macOS 13+) | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-arm64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-arm64.zip) | Cloud build (unsigned/unnotarized); see First Launch below |
-| **Intel Mac** (x64, macOS 13+) | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-x64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-x64.zip) | Cloud build (unsigned/unnotarized); see First Launch below |
+| **Apple Silicon Mac** (M1–M4, macOS 12+) | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-arm64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-arm64.zip) | Cloud build (unsigned/unnotarized); see First Launch below |
+| **Intel Mac** (x64, macOS 12+) | [DMG](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/Hongguo-8.9-mac-x64.dmg) · [ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-mac-x64.zip) | Cloud build (unsigned/unnotarized); see First Launch below |
 | **Windows x64** | [Installer](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64-setup.exe) · [Portable EXE](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64.exe) · [Portable ZIP](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-win-x64.zip) | Cloud build; unsigned EXE |
 | **Linux x64** | [AppImage](https://github.com/jackotom/hongguo-drama/releases/download/v8.9/hongguo-downloader-8.9-linux-x64.AppImage) | Cloud build; mark executable before running |
 

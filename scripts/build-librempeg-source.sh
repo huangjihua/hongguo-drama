@@ -69,12 +69,12 @@ else
   export CC=/usr/bin/clang
   export SDKROOT
   SDKROOT=$(xcrun --sdk macosx --show-sdk-path)
-  export MACOSX_DEPLOYMENT_TARGET=13.0
+  export MACOSX_DEPLOYMENT_TARGET=12.0
   ARCH=arm64; HOST=aarch64
   [[ "$TARGET" != x64 ]] || { ARCH=x86_64; HOST=x86_64; }
-  X264_ARGS=(--host="$HOST-apple-darwin" --extra-cflags="-arch $ARCH -mmacosx-version-min=13.0" --extra-ldflags="-arch $ARCH -mmacosx-version-min=13.0")
+  X264_ARGS=(--host="$HOST-apple-darwin" --extra-cflags="-arch $ARCH -mmacosx-version-min=12.0" --extra-ldflags="-arch $ARCH -mmacosx-version-min=12.0")
   [[ "$TARGET" != x64 ]] || X264_ARGS+=(--disable-asm)
-  MEDIA_ARGS=(--arch="$HOST" --target-os=darwin --cc=/usr/bin/clang --extra-cflags="-arch $ARCH -mmacosx-version-min=13.0 -I../prefix/include" --extra-ldflags="-arch $ARCH -mmacosx-version-min=13.0 -L../prefix/lib")
+  MEDIA_ARGS=(--arch="$HOST" --target-os=darwin --cc=/usr/bin/clang --extra-cflags="-arch $ARCH -mmacosx-version-min=12.0 -I../prefix/include" --extra-ldflags="-arch $ARCH -mmacosx-version-min=12.0 -L../prefix/lib")
   # Librempeg's x86 init objects require standalone assembly; use its complete C fallback without NASM.
   [[ "$TARGET" != x64 ]] || MEDIA_ARGS+=(--disable-asm)
   ENCODERS+=,h264_videotoolbox
